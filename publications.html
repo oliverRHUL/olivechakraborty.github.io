@@ -1,0 +1,916 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Publications | Olive Chakraborty</title>
+  <meta
+    name="description"
+    content="Selected publications by Olive Chakraborty in fully homomorphic encryption, post-quantum cryptography, secure computation, and cryptanalysis."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    .page-hero {
+      padding: 10rem 0 4rem;
+      position: relative;
+    }
+
+    .page-hero-inner {
+      max-width: 800px;
+    }
+
+    .page-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.4rem 0.85rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(67, 56, 202, 0.2);
+      border-radius: 999px;
+      background: rgba(67, 56, 202, 0.06);
+      color: var(--primary);
+      font-family: "Space Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .page-hero h1 {
+      margin-bottom: 1.5rem;
+    }
+
+    .page-hero p {
+      max-width: 720px;
+      font-size: 1.08rem;
+    }
+
+    .publication-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .publication-filters {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-button {
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .filter-button:hover,
+    .filter-button.active {
+      border-color: rgba(67, 56, 202, 0.45);
+      background: rgba(67, 56, 202, 0.07);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .profile-links {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .year-group {
+      margin-bottom: 4.5rem;
+    }
+
+    .year-heading {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      font-family: "Space Mono", monospace;
+      font-size: 1rem;
+      color: var(--primary);
+      letter-spacing: 0.06em;
+    }
+
+    .year-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .publication-list {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .publication-entry {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      padding: 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-sm);
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .publication-entry:hover {
+      transform: translateY(-3px);
+      border-color: rgba(67, 56, 202, 0.3);
+      box-shadow: var(--shadow-md);
+    }
+
+    .publication-venue {
+      margin-bottom: 0.55rem;
+      color: var(--teal);
+      font-family: "Space Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .publication-title {
+      margin-bottom: 0.6rem;
+      font-size: 1.08rem;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+    }
+
+    .publication-authors {
+      margin-bottom: 0.9rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .publication-meta {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .publication-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-family: "Space Mono", monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+    }
+
+    .publication-badge.conference {
+      border: 1px solid rgba(67, 56, 202, 0.22);
+      background: rgba(67, 56, 202, 0.07);
+      color: var(--primary);
+    }
+
+    .publication-badge.journal {
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      background: rgba(15, 118, 110, 0.07);
+      color: var(--teal);
+    }
+
+    .publication-badge.preprint {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+
+    .publication-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      min-width: 92px;
+    }
+
+    .publication-link {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.58rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-family: "Space Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+    }
+
+    .publication-link:hover {
+      border-color: rgba(67, 56, 202, 0.4);
+      background: rgba(67, 56, 202, 0.06);
+      color: var(--primary);
+    }
+
+    .publication-entry.hidden {
+      display: none;
+    }
+
+    .publication-note {
+      padding: 1.4rem 1.6rem;
+      margin-top: 2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 760px) {
+      .page-hero {
+        padding-top: 8rem;
+      }
+
+      .publication-entry {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .publication-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .publication-link {
+        min-width: 86px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="lattice" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+
+      <a href="index.html" class="logo">
+        Olive Chakraborty
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html" aria-current="page">Publications</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Page introduction -->
+    <header class="page-hero">
+      <div class="container">
+        <div class="page-hero-inner reveal">
+
+          <span class="page-label">Research output</span>
+
+          <h1>Publications</h1>
+
+          <p>
+            Selected peer-reviewed publications and preprints in fully
+            homomorphic encryption, privacy-preserving computation,
+            post-quantum cryptography, federated learning, and cryptanalysis.
+          </p>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Publications -->
+    <section style="padding-top: 2rem;">
+      <div class="container">
+
+        <div class="publication-toolbar reveal">
+
+          <div class="publication-filters" aria-label="Publication filters">
+            <button
+              class="filter-button active"
+              type="button"
+              data-filter="all"
+            >
+              All
+            </button>
+
+            <button
+              class="filter-button"
+              type="button"
+              data-filter="fhe"
+            >
+              Homomorphic Encryption
+            </button>
+
+            <button
+              class="filter-button"
+              type="button"
+              data-filter="pqc"
+            >
+              Post-Quantum
+            </button>
+
+            <button
+              class="filter-button"
+              type="button"
+              data-filter="journal"
+            >
+              Journals
+            </button>
+
+            <button
+              class="filter-button"
+              type="button"
+              data-filter="preprint"
+            >
+              Preprints
+            </button>
+          </div>
+
+          <div class="profile-links">
+            <a
+              href="https://scholar.google.com"
+              class="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Scholar
+            </a>
+
+            <a
+              href="https://eprint.iacr.org"
+              class="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              IACR ePrint
+            </a>
+          </div>
+
+        </div>
+
+        <!-- 2026 -->
+        <div class="year-group reveal">
+
+          <h2 class="year-heading">2026</h2>
+
+          <div class="publication-list">
+
+            <article
+              class="publication-entry"
+              data-categories="fhe conference"
+            >
+              <div>
+                <div class="publication-venue">
+                  CHES 2026 / FHE.org 2026
+                </div>
+
+                <h3 class="publication-title">
+                  Evaluating Larger Lookup Tables using CKKS
+                </h3>
+
+                <p class="publication-authors">
+                  J. Dumezy, A. Alexandru, Y. Polyakov, P. E. Clet,
+                  O. Chakraborty, and A. Boudguiga
+                </p>
+
+                <div class="publication-meta">
+                  <span class="publication-badge conference">
+                    Conference
+                  </span>
+
+                  <span class="publication-badge conference">
+                    FHE
+                  </span>
+                </div>
+              </div>
+
+              <div class="publication-links">
+                <a
+                  class="publication-link"
+                  href="https://eprint.iacr.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ePrint
+                </a>
+              </div>
+            </article>
+
+            <article
+              class="publication-entry"
+              data-categories="fhe conference"
+            >
+              <div>
+                <div class="publication-venue">
+                  ACM CCS 2026
+                </div>
+
+                <h3 class="publication-title">
+                  HEGIDE: A MIMD Oblivious Processor for Private Function
+                  Evaluation over CKKS
+                </h3>
+
+                <p class="publication-authors">
+                  J. Dumezy, O. Chakraborty, P. E. Clet, and A. Boudguiga
+                </p>
+
+                <div class="publication-meta">
+                  <span class="publication-badge conference">
+                    Conference
+                  </span>
+
+                  <span class="publication-badge conference">
+                    FHE
+                  </span>
+                </div>
+              </div>
+
+              <div class="publication-links">
+                <a
+                  class="publication-link"
+                  href="https://eprint.iacr.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ePrint
+                </a>
+              </div>
+            </article>
+
+            <article
+              class="publication-entry"
+              data-categories="pqc preprint"
+            >
+              <div>
+                <div class="publication-venue">
+                  IACR ePrint 2026
+                </div>
+
+                <h3 class="publication-title">
+                  Homomorphic Signatures: A Systematization of Knowledge
+                </h3>
+
+                <p class="publication-authors">
+                  O. Chakraborty
+                </p>
+
+                <div class="publication-meta">
+                  <span class="publication-badge preprint">
+                    Preprint
+                  </span>
+
+                  <span class="publication-badge conference">
+                    Homomorphic Signatures
+                  </span>
+                </div>
+              </div>
+
+              <div class="publication-links">
+                <a
+                  class="publication-link"
+                  href="https://eprint.iacr.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ePrint
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- 2025 -->
+        <div class="year-group reveal">
+
+          <h2 class="year-heading">2025</h2>
+
+          <div class="publication-list">
+
+            <article
+              class="publication-entry"
+              data-categories="fhe conference"
+            >
+              <div>
+                <div class="publication-venue">
+                  Selected Areas in Cryptography 2025
+                </div>
+
+                <h3 class="publication-title">
+                  Downlink (T)FHE Ciphertext Compression
+                </h3>
+
+                <p class="publication-authors">
+                  A. Bondarchuk, O. Chakraborty, R. Sirdey, and G. Couteau
+                </p>
+
+                <div class="publication-meta">
+                  <span class="publication-badge conference">
+                    Conference
+                  </span>
+
+                  <span class="publication-badge conference">
+                    FHE
+                  </span>
+                </div>
+              </div>
+
+              <div class="publication-links">
+                <a
+                  class="publication-link"
+                  href="https://eprint.iacr.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ePrint
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- 2024 -->
+        <div class="year-group reveal">
+
+          <h2 class="year-heading">2024</h2>
+
+          <div class="publication-list">
+
+            <article
+              class="publication-entry"
+              data-categories="fhe conference"
+            >
+              <div>
+                <div class="publication-venue">
+                  ICISSP 2024
+                </div>
+
+                <h3 class="publication-title">
+                  Pure Multi-Key BGV Implementation
+                </h3>
+
+                <p class="publication-authors">
+                  J. Paillet, O. Chakraborty, and M. Checri
+                </p>
+
+                <div class="publication-meta">
+                  <span class="publication-badge conference">
+                    Conference
+                  </span>
+
+                  <span class="publication-badge conference">
+                    FHE
+                  </span>
+                </div>
+              </div>
+
+              <div class="publication-links">
+                <a class="publication-link" href="#">
+                  PDF
+                </a>
+              </div>
+            </article>
+
+            <article
+              class="publication-entry"
+              data-categories="fhe conference"
+            >
+              <div>
+                <div class="publication-venue">
+                  ICISSP 2024
+                </div>
+
+                <h3 class="publication-title">
+                  A Decentralized Federated Learning Using Reputation
+                </h3>
+
+                <p class="publication-authors">
+                  O. Chakraborty
+                </p>
+
+                <div class="publication-meta">
+                  <span class="publication-badge conference">
+                    Conference
+                  </span>
+
+                  <span class="publication-badge conference">
+                    Federated Learning
+                  </span>
+                </div>
+              </div>
+
+              <div class="publication-links">
+                <a class="publication-link" href="#">
+                  PDF
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- 2023 -->
+        <div class="year-group reveal">
+
+          <h2 class="year-heading">2023</h2>
+
+          <div class="publication-list">
+
+            <article
+              class="publication-entry"
+              data-categories="fhe conference"
+            >
+              <div>
+                <div class="publication-venue">
+                  IEEE CSR 2023
+                </div>
+
+                <h3 class="publication-title">
+                  Practical Multi-Key Homomorphic Encryption for More Flexible
+                  and Efficient Secure Federated Average Aggregation
+                </h3>
+
+                <p class="publication-authors">
+                  O. Chakraborty, A. Pedrouzo-Ulloa, A. Boudguiga,
+                  R. Sirdey, O. Stan, and M. Zuber
+                </p>
+
+                <div class="publication-meta">
+                  <span class="publication-badge conference">
+                    Conference
+                  </span>
+
+                  <span class="publication-badge conference">
+                    FHE
+                  </span>
+
+                  <span class="publication-badge conference">
+                    Federated Learning
+                  </span>
+                </div>
+              </div>
+
+              <div class="publication-links">
+                <a class="publication-link" href="#">
+                  PDF
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- 2022 -->
+        <div class="year-group reveal">
+
+          <h2 class="year-heading">2022</h2>
+
+          <div class="publication-list">
+
+            <article
+              class="publication-entry"
+              data-categories="fhe conference"
+            >
+              <div>
+                <div class="publication-venue">
+                  WAHC at ACM CCS 2022
+                </div>
+
+                <h3 class="publication-title">
+                  Efficient and Accurate Homomorphic Comparisons
+                </h3>
+
+                <p class="publication-authors">
+                  O. Chakraborty and M. Zuber
+                </p>
+
+                <div class="publication-meta">
+                  <span class="publication-badge conference">
+                    Workshop
+                  </span>
+
+                  <span class="publication-badge conference">
+                    FHE
+                  </span>
+                </div>
+              </div>
+
+              <div class="publication-links">
+                <a class="publication-link" href="#">
+                  PDF
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- 2021 -->
+        <div class="year-group reveal">
+
+          <h2 class="year-heading">2021</h2>
+
+          <div class="publication-list">
+
+            <article
+              class="publication-entry"
+              data-categories="pqc journal"
+            >
+              <div>
+                <div class="publication-venue">
+                  Designs, Codes and Cryptography 2021
+                </div>
+
+                <h3 class="publication-title">
+                  Cryptanalysis of the Extension Field Cancellation
+                  Cryptosystem
+                </h3>
+
+                <p class="publication-authors">
+                  O. Chakraborty, J.-C. Faugère, and L. Perret
+                </p>
+
+                <div class="publication-meta">
+                  <span class="publication-badge journal">
+                    Journal
+                  </span>
+
+                  <span class="publication-badge conference">
+                    Cryptanalysis
+                  </span>
+                </div>
+              </div>
+
+              <div class="publication-links">
+                <a class="publication-link" href="#">
+                  DOI
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- 2017 -->
+        <div class="year-group reveal">
+
+          <h2 class="year-heading">2017</h2>
+
+          <div class="publication-list">
+
+            <article
+              class="publication-entry"
+              data-categories="pqc preprint"
+            >
+              <div>
+                <div class="publication-venue">
+                  NIST Post-Quantum Cryptography Submission 2017
+                </div>
+
+                <h3 class="publication-title">
+                  CFPKM: A Key Encapsulation Mechanism Based on Solving
+                  Systems of Non-Linear Multivariate Polynomials
+                </h3>
+
+                <p class="publication-authors">
+                  O. Chakraborty, J.-C. Faugère, and L. Perret
+                </p>
+
+                <div class="publication-meta">
+                  <span class="publication-badge preprint">
+                    NIST Candidate
+                  </span>
+
+                  <span class="publication-badge conference">
+                    Post-Quantum
+                  </span>
+                </div>
+              </div>
+
+              <div class="publication-links">
+                <a
+                  class="publication-link"
+                  href="https://eprint.iacr.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ePrint
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="publication-note reveal">
+          This page currently follows the publication information in the
+          original website. Links marked with placeholders should be replaced
+          with the corresponding DOI, publisher, PDF, or ePrint URLs.
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        © 2026 Olive Chakraborty · Research Scientist · CEA LIST
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/script.js"></script>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const publicationEntries =
+      document.querySelectorAll(".publication-entry");
+    const yearGroups = document.querySelectorAll(".year-group");
+
+    function updateVisibleYearGroups() {
+      yearGroups.forEach((yearGroup) => {
+        const visibleEntries = yearGroup.querySelectorAll(
+          ".publication-entry:not(.hidden)"
+        );
+
+        yearGroup.style.display =
+          visibleEntries.length > 0 ? "block" : "none";
+      });
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selectedFilter = button.dataset.filter;
+
+        filterButtons.forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        publicationEntries.forEach((entry) => {
+          const categories =
+            entry.dataset.categories.split(" ");
+
+          const shouldShow =
+            selectedFilter === "all" ||
+            categories.includes(selectedFilter);
+
+          entry.classList.toggle("hidden", !shouldShow);
+        });
+
+        updateVisibleYearGroups();
+      });
+    });
+  </script>
+
+</body>
+</html>
+```
