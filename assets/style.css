@@ -986,3 +986,47 @@ html.animations-enabled .reveal.active {
     grid-template-columns: 1fr;
   }
 }
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 2rem;
+}
+
+.student-card {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.student-list {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.student {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.student:last-child {
+    border-bottom: none;
+}
+
+.student h4 {
+    margin-bottom: .35rem;
+}
+
+.student-degree {
+    color: var(--primary);
+    font-size: .82rem;
+    font-family: "Space Mono", monospace;
+}
+
+.student-topic {
+    margin-top: .45rem;
+    font-size: .9rem;
+    color: var(--text-secondary);
+}
