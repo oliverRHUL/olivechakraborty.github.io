@@ -1,0 +1,729 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Teaching | Olive Chakraborty</title>
+
+  <meta
+    name="description"
+    content="Teaching and supervision by Olive Chakraborty in advanced cryptography, post-quantum cryptography, homomorphic encryption, and privacy-preserving computation."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    .page-hero {
+      position: relative;
+      padding: 10rem 0 4rem;
+    }
+
+    .page-hero-inner {
+      max-width: 820px;
+    }
+
+    .page-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.4rem 0.85rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(67, 56, 202, 0.2);
+      border-radius: 999px;
+      background: rgba(67, 56, 202, 0.06);
+      color: var(--primary);
+      font-family: "Space Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .page-hero h1 {
+      margin-bottom: 1.5rem;
+    }
+
+    .page-hero p {
+      max-width: 760px;
+      font-size: 1.08rem;
+    }
+
+    .teaching-intro-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .course-card,
+    .teaching-summary {
+      padding: 2.2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .course-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(
+        180deg,
+        var(--primary),
+        var(--primary-light)
+      );
+    }
+
+    .course-meta {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .course-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid rgba(67, 56, 202, 0.2);
+      border-radius: 999px;
+      background: rgba(67, 56, 202, 0.06);
+      color: var(--primary);
+      font-family: "Space Mono", monospace;
+      font-size: 0.67rem;
+      letter-spacing: 0.04em;
+    }
+
+    .course-card h2 {
+      margin-bottom: 0.6rem;
+      font-size: 2rem;
+    }
+
+    .course-institution {
+      margin-bottom: 1.4rem;
+      color: var(--teal);
+      font-family: "Space Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .teaching-summary h3 {
+      margin-bottom: 1rem;
+    }
+
+    .teaching-summary ul {
+      display: grid;
+      gap: 0.8rem;
+      padding-left: 1.2rem;
+      color: var(--text-secondary);
+    }
+
+    .section-heading {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-heading p {
+      max-width: 720px;
+      margin-top: 0.8rem;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(250px, 1fr)
+      );
+      gap: 1.5rem;
+    }
+
+    .topic-card {
+      min-height: 100%;
+      padding: 1.7rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow-sm);
+      transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(67, 56, 202, 0.28);
+      box-shadow: var(--shadow-md);
+    }
+
+    .topic-number {
+      margin-bottom: 0.8rem;
+      color: var(--primary);
+      font-family: "Space Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .topic-card h3 {
+      margin-bottom: 0.7rem;
+      font-size: 1.15rem;
+    }
+
+    .supervision-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .supervision-card {
+      padding: 2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background:
+        linear-gradient(
+          145deg,
+          #ffffff,
+          #f8fafc
+        );
+      box-shadow: var(--shadow-sm);
+    }
+
+    .supervision-card h3 {
+      margin-bottom: 0.8rem;
+    }
+
+    .supervision-card ul {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 1rem;
+      padding-left: 1.2rem;
+      color: var(--text-secondary);
+    }
+
+    .philosophy-box {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      padding: 2.4rem;
+      border: 1px solid rgba(67, 56, 202, 0.18);
+      border-radius: var(--radius-md);
+      background:
+        linear-gradient(
+          130deg,
+          rgba(67, 56, 202, 0.06),
+          rgba(15, 118, 110, 0.04)
+        );
+    }
+
+    .philosophy-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border: 1px solid rgba(67, 56, 202, 0.18);
+      border-radius: 16px;
+      background: #ffffff;
+      font-size: 1.4rem;
+    }
+
+    .philosophy-box h2 {
+      margin-bottom: 0.8rem;
+      font-size: 1.8rem;
+    }
+
+    .resource-note {
+      padding: 1.4rem 1.6rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 850px) {
+      .teaching-intro-grid,
+      .supervision-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .page-hero {
+        padding-top: 8rem;
+      }
+
+      .philosophy-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="lattice" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+
+      <a href="index.html" class="logo">
+        Olive Chakraborty
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li>
+          <a href="teaching.html" aria-current="page">
+            Teaching
+          </a>
+        </li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Page introduction -->
+    <header class="page-hero">
+      <div class="container">
+
+        <div class="page-hero-inner reveal">
+
+          <span class="page-label">
+            Teaching and supervision
+          </span>
+
+          <h1>Teaching</h1>
+
+          <p>
+            My teaching focuses on advanced cryptography, post-quantum
+            security, homomorphic encryption, and privacy-preserving
+            computation. I aim to connect mathematical foundations with
+            concrete constructions, implementation choices, and current
+            research questions.
+          </p>
+
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Current teaching -->
+    <section style="padding-top: 2rem;">
+
+      <div class="container">
+
+        <div class="teaching-intro-grid">
+
+          <article class="course-card reveal">
+
+            <div class="course-meta">
+              <span class="course-badge">
+                Master 2
+              </span>
+
+              <span class="course-badge">
+                2024–Present
+              </span>
+
+              <span class="course-badge">
+                Visiting Lecturer
+              </span>
+            </div>
+
+            <h2>
+              Advanced Cryptography
+            </h2>
+
+            <div class="course-institution">
+              Télécom Paris
+            </div>
+
+            <p>
+              This course introduces advanced cryptographic techniques
+              beyond classical public-key encryption and digital
+              signatures. It covers modern post-quantum constructions,
+              encrypted computation, multi-party protocols, and
+              cryptographic proof systems.
+            </p>
+
+            <p style="margin-top: 1rem;">
+              The course places particular emphasis on the interaction
+              between formal security definitions, mathematical hardness
+              assumptions, cryptographic design, and practical
+              implementation constraints.
+            </p>
+
+          </article>
+
+          <aside class="teaching-summary reveal">
+
+            <h3>
+              Teaching Focus
+            </h3>
+
+            <ul>
+              <li>
+                Mathematical foundations of modern cryptography
+              </li>
+
+              <li>
+                Security definitions and reductions
+              </li>
+
+              <li>
+                Post-quantum cryptographic assumptions
+              </li>
+
+              <li>
+                Homomorphic and privacy-preserving computation
+              </li>
+
+              <li>
+                Practical analysis of cryptographic systems
+              </li>
+
+              <li>
+                Reading and presenting research papers
+              </li>
+            </ul>
+
+          </aside>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Course topics -->
+    <section>
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+
+          <h2>
+            Course Topics
+          </h2>
+
+          <p>
+            The exact content may vary by academic year, but the course is
+            organised around the following advanced themes.
+          </p>
+
+        </div>
+
+        <div class="topic-grid">
+
+          <article class="topic-card reveal">
+
+            <div class="topic-number">
+              01
+            </div>
+
+            <h3>
+              Lattice-Based Cryptography
+            </h3>
+
+            <p>
+              Lattices, shortest-vector problems, SIS, LWE, Ring-LWE,
+              Module-LWE, and their role in post-quantum cryptographic
+              constructions.
+            </p>
+
+          </article>
+
+          <article class="topic-card reveal">
+
+            <div class="topic-number">
+              02
+            </div>
+
+            <h3>
+              Fully Homomorphic Encryption
+            </h3>
+
+            <p>
+              The principles of encrypted computation, noise growth,
+              bootstrapping, batching, approximate arithmetic, and the
+              main design ideas behind BFV, BGV, CKKS, and TFHE.
+            </p>
+
+          </article>
+
+          <article class="topic-card reveal">
+
+            <div class="topic-number">
+              03
+            </div>
+
+            <h3>
+              Secure Multi-Party Computation
+            </h3>
+
+            <p>
+              Secret sharing, threshold protocols, joint computation,
+              adversarial models, and hybrid systems that combine MPC
+              with homomorphic encryption.
+            </p>
+
+          </article>
+
+          <article class="topic-card reveal">
+
+            <div class="topic-number">
+              04
+            </div>
+
+            <h3>
+              Zero-Knowledge Proofs
+            </h3>
+
+            <p>
+              Interactive proofs, soundness, zero knowledge, Sigma
+              protocols, Fiat–Shamir transformations, and
+              post-quantum considerations.
+            </p>
+
+          </article>
+
+          <article class="topic-card reveal">
+
+            <div class="topic-number">
+              05
+            </div>
+
+            <h3>
+              Post-Quantum Signatures
+            </h3>
+
+            <p>
+              Lattice-based and multivariate signature constructions,
+              trapdoors, sampling techniques, parameter selection,
+              and implementation trade-offs.
+            </p>
+
+          </article>
+
+          <article class="topic-card reveal">
+
+            <div class="topic-number">
+              06
+            </div>
+
+            <h3>
+              Cryptanalysis and Security Evaluation
+            </h3>
+
+            <p>
+              Understanding failure modes, concrete attacks, parameter
+              estimation, reduction tightness, and the relationship
+              between asymptotic and practical security.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Supervision -->
+    <section>
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+
+          <h2>
+            Student Supervision
+          </h2>
+
+          <p>
+            I supervise and mentor students working on theoretical and
+            applied problems in modern cryptography.
+          </p>
+
+        </div>
+
+        <div class="supervision-grid">
+
+          <article class="supervision-card reveal">
+
+            <h3>
+              PhD Supervision
+            </h3>
+
+            <p>
+              Research supervision may include problem formulation,
+              literature review, security definitions, proof techniques,
+              implementation, experimentation, and academic writing.
+            </p>
+
+            <ul>
+              <li>
+                Homomorphic encryption
+              </li>
+
+              <li>
+                Post-quantum cryptography
+              </li>
+
+              <li>
+                Homomorphic signatures
+              </li>
+
+              <li>
+                Threshold and multi-party cryptography
+              </li>
+
+              <li>
+                Secure biometric systems
+              </li>
+            </ul>
+
+          </article>
+
+          <article class="supervision-card reveal">
+
+            <h3>
+              Master’s Projects
+            </h3>
+
+            <p>
+              Master’s projects typically combine a focused research
+              question with implementation, experimentation, or
+              comparative analysis.
+            </p>
+
+            <ul>
+              <li>
+                FHE implementation and optimisation
+              </li>
+
+              <li>
+                Privacy-preserving machine learning
+              </li>
+
+              <li>
+                Cryptographic protocol engineering
+              </li>
+
+              <li>
+                Security analysis and benchmarking
+              </li>
+
+              <li>
+                Survey and systematisation work
+              </li>
+            </ul>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Teaching philosophy -->
+    <section>
+
+      <div class="container">
+
+        <div class="philosophy-box reveal">
+
+          <div class="philosophy-icon">
+            🎓
+          </div>
+
+          <div>
+
+            <h2>
+              Teaching Philosophy
+            </h2>
+
+            <p>
+              Advanced cryptography is best learned by moving repeatedly
+              between definitions, constructions, proofs, attacks, and
+              implementations. I therefore try to explain not only how a
+              scheme works, but also why each design choice is present,
+              which assumption supports it, and what can go wrong when the
+              assumptions or parameters are misunderstood.
+            </p>
+
+            <p style="margin-top: 1rem;">
+              I also encourage students to read recent papers critically,
+              identify hidden assumptions, compare theoretical and
+              practical security, and communicate complex ideas clearly.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Resources -->
+    <section style="padding-top: 1rem;">
+
+      <div class="container">
+
+        <div class="resource-note reveal">
+          Lecture slides, notes, assignments, and reading lists can be added
+          here later if you decide to make course material publicly
+          available.
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+
+    <div class="container">
+
+      <p>
+        © 2026 Olive Chakraborty · Research Scientist · CEA LIST
+      </p>
+
+    </div>
+
+  </footer>
+
+  <script src="assets/script.js"></script>
+
+</body>
+</html>
+```

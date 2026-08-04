@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CV | Olive Chakraborty</title>
+
+  <meta
+    name="description"
+    content="Curriculum vitae of Olive Chakraborty, Research Scientist at CEA LIST working in homomorphic encryption and post-quantum cryptography."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    .page-hero {
+      position: relative;
+      padding: 10rem 0 4rem;
+    }
+
+    .page-hero-inner {
+      max-width: 820px;
+    }
+
+    .page-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.4rem 0.85rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(67, 56, 202, 0.2);
+      border-radius: 999px;
+      background: rgba(67, 56, 202, 0.06);
+      color: var(--primary);
+      font-family: "Space Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .page-hero h1 {
+      margin-bottom: 1.5rem;
+    }
+
+    .page-hero p {
+      max-width: 760px;
+      font-size: 1.08rem;
+    }
+
+    .cv-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .cv-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .cv-column {
+      display: grid;
+      gap: 3rem;
+    }
+
+    .cv-block {
+      padding: 2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cv-block-heading {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .cv-block-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(67, 56, 202, 0.18);
+      border-radius: 13px;
+      background: rgba(67, 56, 202, 0.07);
+      font-size: 1.1rem;
+    }
+
+    .cv-block-heading h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 0;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0.4rem;
+      bottom: 0.4rem;
+      left: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 1.9rem 2rem;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      top: 0.4rem;
+      left: 3px;
+      width: 11px;
+      height: 11px;
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 1px rgba(67, 56, 202, 0.25);
+    }
+
+    .timeline-date {
+      margin-bottom: 0.35rem;
+      color: var(--teal);
+      font-family: "Space Mono", monospace;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .timeline-title {
+      margin-bottom: 0.2rem;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .timeline-place {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .timeline-description {
+      margin-top: 0.55rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+
+    .expertise-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .expertise-tag {
+      padding: 0.42rem 0.75rem;
+      border: 1px solid rgba(67, 56, 202, 0.18);
+      border-radius: 999px;
+      background: rgba(67, 56, 202, 0.06);
+      color: var(--primary);
+      font-family: "Space Mono", monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.03em;
+    }
+
+    .pdf-section {
+      padding-top: 2rem;
+    }
+
+    .pdf-card {
+      padding: 2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pdf-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pdf-card-header h2 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      min-height: 850px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .pdf-fallback {
+      margin-top: 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 900px) {
+      .cv-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .pdf-frame {
+        min-height: 650px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .page-hero {
+        padding-top: 8rem;
+      }
+
+      .cv-block,
+      .pdf-card {
+        padding: 1.4rem;
+      }
+
+      .pdf-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .pdf-frame {
+        min-height: 500px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="lattice" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+
+      <a href="index.html" class="logo">
+        Olive Chakraborty
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li>
+          <a href="cv.html" aria-current="page">
+            CV
+          </a>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Page introduction -->
+    <header class="page-hero">
+
+      <div class="container">
+
+        <div class="page-hero-inner reveal">
+
+          <span class="page-label">
+            Curriculum vitae
+          </span>
+
+          <h1>
+            Experience & Education
+          </h1>
+
+          <p>
+            I am a Research Scientist at CEA LIST specialising in fully
+            homomorphic encryption, post-quantum cryptography,
+            privacy-preserving computation, and secure biometric systems.
+          </p>
+
+          <div class="cv-actions">
+
+            <a
+              href="assets/Olive_CV_2026.pdf"
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Full CV
+            </a>
+
+            <a
+              href="assets/Olive_CV_2026.pdf"
+              class="btn btn-secondary"
+              download
+            >
+              Download PDF
+            </a>
+
+            <a
+              href="publications.html"
+              class="btn btn-secondary"
+            >
+              Publications
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- CV summary -->
+    <section style="padding-top: 2rem;">
+
+      <div class="container">
+
+        <div class="cv-layout">
+
+          <!-- Left column -->
+          <div class="cv-column">
+
+            <!-- Positions -->
+            <section class="cv-block reveal">
+
+              <div class="cv-block-heading">
+
+                <div class="cv-block-icon">
+                  💼
+                </div>
+
+                <h2>
+                  Positions
+                </h2>
+
+              </div>
+
+              <div class="timeline">
+
+                <article class="timeline-item">
+
+                  <div class="timeline-date">
+                    November 2021–Present
+                  </div>
+
+                  <h3 class="timeline-title">
+                    Research Scientist
+                  </h3>
+
+                  <div class="timeline-place">
+                    CEA LIST, Palaiseau, France
+                  </div>
+
+                  <p class="timeline-description">
+                    Research in fully homomorphic encryption,
+                    post-quantum cryptography, privacy-preserving
+                    computation, secure biometrics, and collaborative
+                    European research projects.
+                  </p>
+
+                </article>
+
+                <article class="timeline-item">
+
+                  <div class="timeline-date">
+                    February 2021–October 2021
+                  </div>
+
+                  <h3 class="timeline-title">
+                    Postdoctoral Researcher
+                  </h3>
+
+                  <div class="timeline-place">
+                    CEA LIST, Palaiseau, France
+                  </div>
+
+                </article>
+
+                <article class="timeline-item">
+
+                  <div class="timeline-date">
+                    June 2017–December 2020
+                  </div>
+
+                  <h3 class="timeline-title">
+                    PhD Researcher
+                  </h3>
+
+                  <div class="timeline-place">
+                    Sorbonne Université, Paris, France
+                  </div>
+
+                  <p class="timeline-description">
+                    Doctoral research in post-quantum cryptography,
+                    multivariate cryptography, and cryptanalysis.
+                  </p>
+
+                </article>
+
+                <article class="timeline-item">
+
+                  <div class="timeline-date">
+                    June 2014–December 2014
+                  </div>
+
+                  <h3 class="timeline-title">
+                    Research Intern
+                  </h3>
+
+                  <div class="timeline-place">
+                    INRIA, Nancy, France
+                  </div>
+
+                  <p class="timeline-description">
+                    Research internship with Team GAMBLE, formerly VEGAS,
+                    on certified algorithms for algebraic geometry.
+                  </p>
+
+                </article>
+
+              </div>
+
+            </section>
+
+            <!-- Teaching -->
+            <section class="cv-block reveal">
+
+              <div class="cv-block-heading">
+
+                <div class="cv-block-icon">
+                  🎓
+                </div>
+
+                <h2>
+                  Teaching
+                </h2>
+
+              </div>
+
+              <div class="timeline">
+
+                <article class="timeline-item">
+
+                  <div class="timeline-date">
+                    2024–Present
+                  </div>
+
+                  <h3 class="timeline-title">
+                    Visiting Lecturer
+                  </h3>
+
+                  <div class="timeline-place">
+                    Advanced Cryptography, Master 2<br>
+                    Télécom Paris
+                  </div>
+
+                  <p class="timeline-description">
+                    Teaching advanced topics including post-quantum
+                    cryptography, lattice-based cryptography,
+                    homomorphic encryption, secure computation,
+                    and zero-knowledge proofs.
+                  </p>
+
+                </article>
+
+              </div>
+
+            </section>
+
+            <!-- Service -->
+            <section class="cv-block reveal">
+
+              <div class="cv-block-heading">
+
+                <div class="cv-block-icon">
+                  🤝
+                </div>
+
+                <h2>
+                  Academic Service
+                </h2>
+
+              </div>
+
+              <div class="timeline">
+
+                <article class="timeline-item">
+
+                  <div class="timeline-date">
+                    2024
+                  </div>
+
+                  <h3 class="timeline-title">
+                    Workshop Organiser
+                  </h3>
+
+                  <div class="timeline-place">
+                    Post-Quantum Algebraic Cryptography Workshop<br>
+                    Institut Henri Poincaré, Paris
+                  </div>
+
+                </article>
+
+              </div>
+
+            </section>
+
+          </div>
+
+          <!-- Right column -->
+          <div class="cv-column">
+
+            <!-- Education -->
+            <section class="cv-block reveal">
+
+              <div class="cv-block-heading">
+
+                <div class="cv-block-icon">
+                  📚
+                </div>
+
+                <h2>
+                  Education
+                </h2>
+
+              </div>
+
+              <div class="timeline">
+
+                <article class="timeline-item">
+
+                  <div class="timeline-date">
+                    2017–2020
+                  </div>
+
+                  <h3 class="timeline-title">
+                    PhD in Computer Science
+                  </h3>
+
+                  <div class="timeline-place">
+                    Sorbonne Université, Paris
+                  </div>
+
+                  <p class="timeline-description">
+                    Supervisors: Jean-Charles Faugère and Ludovic Perret.
+                  </p>
+
+                </article>
+
+                <article class="timeline-item">
+
+                  <div class="timeline-date">
+                    2015–2016
+                  </div>
+
+                  <h3 class="timeline-title">
+                    MSc in Information Security
+                  </h3>
+
+                  <div class="timeline-place">
+                    Royal Holloway, University of London
+                  </div>
+
+                  <p class="timeline-description">
+                    First Class with Distinction. Dissertation supervised
+                    by Martin Albrecht.
+                  </p>
+
+                </article>
+
+                <article class="timeline-item">
+
+                  <div class="timeline-date">
+                    2010–2015
+                  </div>
+
+                  <h3 class="timeline-title">
+                    MSc Mathematics and BE Computer Science
+                  </h3>
+
+                  <div class="timeline-place">
+                    BITS Pilani, India
+                  </div>
+
+                  <p class="timeline-description">
+                    Dual-degree programme in mathematics and computer
+                    science. CGPA: 8.5/10.
+                  </p>
+
+                </article>
+
+              </div>
+
+            </section>
+
+            <!-- Projects -->
+            <section class="cv-block reveal">
+
+              <div class="cv-block-heading">
+
+                <div class="cv-block-icon">
+                  🌍
+                </div>
+
+                <h2>
+                  European Projects
+                </h2>
+
+              </div>
+
+              <div class="timeline">
+
+                <article class="timeline-item">
+
+                  <div class="timeline-date">
+                    2024–2027
+                  </div>
+
+                  <h3 class="timeline-title">
+                    Work Package Lead — SafeTravellers
+                  </h3>
+
+                  <div class="timeline-place">
+                    Privacy-preserving identity verification
+                  </div>
+
+                  <p class="timeline-description">
+                    Secure biometric processing, homomorphic encryption,
+                    cross-border identity verification, and data-space
+                    architecture.
+                  </p>
+
+                </article>
+
+                <article class="timeline-item">
+
+                  <div class="timeline-date">
+                    2025–2027
+                  </div>
+
+                  <h3 class="timeline-title">
+                    Contributor — Prividema
+                  </h3>
+
+                  <div class="timeline-place">
+                    Secure biometric systems
+                  </div>
+
+                  <p class="timeline-description">
+                    Research on protected biometric processing and
+                    privacy-preserving digital identity.
+                  </p>
+
+                </article>
+
+              </div>
+
+            </section>
+
+            <!-- Expertise -->
+            <section class="cv-block reveal">
+
+              <div class="cv-block-heading">
+
+                <div class="cv-block-icon">
+                  🔐
+                </div>
+
+                <h2>
+                  Research Expertise
+                </h2>
+
+              </div>
+
+              <div class="expertise-grid">
+
+                <span class="expertise-tag">
+                  Fully Homomorphic Encryption
+                </span>
+
+                <span class="expertise-tag">
+                  Post-Quantum Cryptography
+                </span>
+
+                <span class="expertise-tag">
+                  Lattice Cryptography
+                </span>
+
+                <span class="expertise-tag">
+                  Homomorphic Signatures
+                </span>
+
+                <span class="expertise-tag">
+                  Multi-Key FHE
+                </span>
+
+                <span class="expertise-tag">
+                  Secure MPC
+                </span>
+
+                <span class="expertise-tag">
+                  Secure Biometrics
+                </span>
+
+                <span class="expertise-tag">
+                  Privacy-Preserving ML
+                </span>
+
+                <span class="expertise-tag">
+                  Federated Learning
+                </span>
+
+                <span class="expertise-tag">
+                  Cryptanalysis
+                </span>
+
+                <span class="expertise-tag">
+                  Multivariate Cryptography
+                </span>
+
+                <span class="expertise-tag">
+                  Algebraic Cryptanalysis
+                </span>
+
+              </div>
+
+            </section>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Embedded CV -->
+    <section class="pdf-section">
+
+      <div class="container">
+
+        <div class="pdf-card reveal">
+
+          <div class="pdf-card-header">
+
+            <div>
+              <h2>
+                Full Curriculum Vitae
+              </h2>
+
+              <p>
+                View the complete PDF version or download a copy.
+              </p>
+            </div>
+
+            <a
+              href="assets/Olive_CV_2026.pdf"
+              class="btn btn-primary"
+              download
+            >
+              Download PDF
+            </a>
+
+          </div>
+
+          <iframe
+            class="pdf-frame"
+            src="assets/Olive_CV_2026.pdf"
+            title="Olive Chakraborty Curriculum Vitae"
+          ></iframe>
+
+          <p class="pdf-fallback">
+            The embedded viewer may not work in every browser.
+            Use the download button above to open the PDF directly.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+
+    <div class="container">
+
+      <p>
+        © 2026 Olive Chakraborty · Research Scientist · CEA LIST
+      </p>
+
+    </div>
+
+  </footer>
+
+  <script src="assets/script.js"></script>
+
+</body>
+</html>
+

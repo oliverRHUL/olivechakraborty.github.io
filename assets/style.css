@@ -1,4 +1,3 @@
-```css
 /* =========================================================
    OLIVE CHAKRABORTY - RESEARCH WEBSITE
    Shared stylesheet
@@ -479,7 +478,7 @@ html.animations-enabled .reveal.active {
       font-size: 0.9rem;
   }
 }
-```
+
 /* =========================================================
    ACTIVE NAVIGATION
    ========================================================= */
@@ -769,5 +768,221 @@ html.animations-enabled .reveal.active {
 
   .publication-link {
     min-width: 86px;
+  }
+}
+/* =========================================================
+   TEACHING PAGE
+   ========================================================= */
+
+.teaching-intro-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.course-card,
+.teaching-summary {
+  padding: 2.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-sm);
+}
+
+.course-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.course-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(
+    180deg,
+    var(--primary),
+    var(--primary-light)
+  );
+}
+
+.course-meta {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+
+.course-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(67, 56, 202, 0.2);
+  border-radius: 999px;
+  background: rgba(67, 56, 202, 0.06);
+  color: var(--primary);
+  font-family: "Space Mono", monospace;
+  font-size: 0.67rem;
+  letter-spacing: 0.04em;
+}
+
+.course-card h2 {
+  margin-bottom: 0.6rem;
+  font-size: 2rem;
+}
+
+.course-institution {
+  margin-bottom: 1.4rem;
+  color: var(--teal);
+  font-family: "Space Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.teaching-summary h3 {
+  margin-bottom: 1rem;
+}
+
+.teaching-summary ul {
+  display: grid;
+  gap: 0.8rem;
+  padding-left: 1.2rem;
+  color: var(--text-secondary);
+}
+
+.section-heading {
+  margin-bottom: 2.5rem;
+}
+
+.section-heading p {
+  max-width: 720px;
+  margin-top: 0.8rem;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(250px, 1fr)
+  );
+  gap: 1.5rem;
+}
+
+.topic-card {
+  min-height: 100%;
+  padding: 1.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.topic-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(67, 56, 202, 0.28);
+  box-shadow: var(--shadow-md);
+}
+
+.topic-number {
+  margin-bottom: 0.8rem;
+  color: var(--primary);
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.topic-card h3 {
+  margin-bottom: 0.7rem;
+  font-size: 1.15rem;
+}
+
+.supervision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.supervision-card {
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #f8fafc
+  );
+  box-shadow: var(--shadow-sm);
+}
+
+.supervision-card h3 {
+  margin-bottom: 0.8rem;
+}
+
+.supervision-card ul {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  padding-left: 1.2rem;
+  color: var(--text-secondary);
+}
+
+.philosophy-box {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  padding: 2.4rem;
+  border: 1px solid rgba(67, 56, 202, 0.18);
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    130deg,
+    rgba(67, 56, 202, 0.06),
+    rgba(15, 118, 110, 0.04)
+  );
+}
+
+.philosophy-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(67, 56, 202, 0.18);
+  border-radius: 16px;
+  background: #ffffff;
+  font-size: 1.4rem;
+}
+
+.philosophy-box h2 {
+  margin-bottom: 0.8rem;
+  font-size: 1.8rem;
+}
+
+.resource-note {
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 850px) {
+  .teaching-intro-grid,
+  .supervision-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .philosophy-box {
+    grid-template-columns: 1fr;
   }
 }
