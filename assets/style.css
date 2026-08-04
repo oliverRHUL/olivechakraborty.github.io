@@ -417,17 +417,22 @@ footer {
    ========================================================= */
 
 .reveal {
-
-  opacity: 0;
-  transform: translateY(30px);
-
-  transition: all 0.7s ease;
+  opacity: 1;
+  transform: none;
 }
 
-.reveal.active {
+/* Animate only when JavaScript has explicitly enabled animations */
+html.animations-enabled .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
 
+html.animations-enabled .reveal.active {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 /* =========================================================

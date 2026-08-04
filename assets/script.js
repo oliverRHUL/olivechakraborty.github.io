@@ -1,7 +1,8 @@
-```javascript
 /* =========================================================
    OLIVE CHAKRABORTY — SHARED WEBSITE SCRIPT
    ========================================================= */
+
+document.documentElement.classList.add("animations-enabled");   
 
 document.addEventListener("DOMContentLoaded", () => {
   initialiseRevealAnimations();
@@ -394,4 +395,4 @@ function initialiseLatticeBackground() {
   resizeCanvas();
   drawLattice();
 }
-```
+
