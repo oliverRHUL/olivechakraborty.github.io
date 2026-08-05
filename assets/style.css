@@ -1156,7 +1156,7 @@ html.animations-enabled .reveal.active {
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 }
-
+ 
 .beyond-category-card:hover {
   transform: translateY(-4px);
   border-color: rgba(67, 56, 202, 0.3);
