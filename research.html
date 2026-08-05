@@ -36,12 +36,13 @@ Dr. Olive Chakraborty
 <li><a href="supervision.html">Supervision</a></li>
 <li><a href="cv.html">CV</a></li>
 <li><a href="contact.html">Contact</a></li>
+<li><a href="beyond.html">Beyond Cryptography</a></li>
 </ul>
 
 </div>
 </nav>
 
-<section class="hero">
+<section class="page-hero">
 
 <div class="container">
 
@@ -49,15 +50,9 @@ Dr. Olive Chakraborty
 
 <p class="hero-description">
 
-My research focuses on developing practical
-cryptographic technologies that enable secure
-computation, privacy-preserving data processing,
-and long-term security in the post-quantum era.
+My research focuses on developing practical cryptographic technologies that enable secure computation, privacy-preserving data processing, and long-term security in the post-quantum era.
 
-I work at the intersection of Fully Homomorphic
-Encryption, Post-Quantum Cryptography,
-secure biometrics, verifiable computation,
-and applied cryptographic systems.
+I work at the intersection of Fully Homomorphic Encryption, Post-Quantum Cryptography, Threshold cryptography and Verifiable computation.
 
 </p>
 
@@ -69,39 +64,62 @@ and applied cryptographic systems.
 <!-- RESEARCH AREAS -->
 <!-- ===================================== -->
 
-<section class="research-areas">
+<section class="research-section">
 
   <div class="container">
 
     <div class="research-grid">
 
-      <article class="research-detail-card reveal">
-        <div class="research-card-heading">
-          <div class="card-icon" aria-hidden="true">🧮</div>
+      <!-- Fully Homomorphic Encryption -->
+      <article class="card research-card reveal">
+
+        <div class="research-card-header">
+          <div class="card-icon">🧮</div>
           <h2>Fully Homomorphic Encryption</h2>
         </div>
-        <p>Fully Homomorphic Encryption (FHE) enables computation directly on encrypted data without revealing the underlying information.</p>
-        <p>My research investigates practical FHE systems for secure computation, encrypted machine learning, secure biometrics, and large-scale privacy-preserving applications.</p>
+
+        <p>
+          Fully Homomorphic Encryption (FHE) enables computation directly on encrypted data without revealing the underlying information.
+        </p>
+
+        <p>
+          My research investigates practical FHE systems for secure
+          computation, encrypted machine learning, secure biometrics,
+          and large-scale privacy-preserving federated learning.
+        </p>
+
         <h3>Current Interests</h3>
+
         <ul>
           <li>CKKS approximate homomorphic encryption</li>
           <li>TFHE and programmable bootstrapping</li>
           <li>Efficient lookup-table evaluation</li>
-          <li>Multi-Key Homomorphic Encryption</li>
+          <li>Multi-Key BFV, BGV and CKKS</li>
           <li>Ciphertext compression</li>
           <li>Secure biometric matching</li>
           <li>Private machine learning</li>
         </ul>
+
       </article>
 
-      <article class="research-detail-card reveal">
-        <div class="research-card-heading">
-          <div class="card-icon" aria-hidden="true">🔐</div>
+      <!-- Post-Quantum Cryptography -->
+      <article class="card research-card reveal">
+
+        <div class="research-card-header">
+          <div class="card-icon">🔐</div>
           <h2>Post-Quantum Cryptography</h2>
         </div>
-        <p>Quantum computers threaten many currently deployed public-key cryptographic systems.</p>
-        <p>My work explores lattice-based cryptography and hard lattice problems that provide security against both classical and quantum adversaries.</p>
+
+        <p>
+          Quantum computers threaten many currently deployed public-key cryptographic systems.
+        </p>
+
+        <p>
+          My work explores lattice-based cryptography and multivariate cryptography that provide security against both classical and quantum adversaries.
+        </p>
+
         <h3>Research Topics</h3>
+
         <ul>
           <li>Learning With Errors (LWE)</li>
           <li>Ring-LWE and Module-LWE</li>
@@ -110,50 +128,92 @@ and applied cryptographic systems.
           <li>Cryptographic reductions</li>
           <li>Practical deployment of PQC</li>
         </ul>
+
       </article>
 
-      <article class="research-detail-card reveal">
-        <div class="research-card-heading">
-          <div class="card-icon" aria-hidden="true">✍️</div>
+      <!-- Homomorphic Signatures -->
+      <article class="card research-card reveal">
+
+        <div class="research-card-header">
+          <div class="card-icon">✍️</div>
           <h2>Homomorphic Signatures</h2>
         </div>
-        <p>Homomorphic signatures enable verification of computations performed on authenticated data.</p>
-        <p>My current research investigates the design of homomorphic signature schemes capable of supporting approximate computation and modern encrypted processing frameworks.</p>
+
+        <p>
+          Homomorphic signatures enable verification of computations
+          performed on authenticated data.
+        </p>
+
+        <p>
+          My current research investigates the design of homomorphic
+          signature schemes capable of supporting approximate computation
+          and modern encrypted processing frameworks.
+        </p>
+
         <h3>Current Directions</h3>
+
         <ul>
           <li>Approximate homomorphic signatures</li>
           <li>Lattice-based constructions</li>
           <li>CKKS-compatible authentication</li>
           <li>Verifiable outsourced computation</li>
+          <li>Zero-knowledge Proofs</li>
           <li>Authenticated encrypted processing</li>
         </ul>
+
       </article>
 
-      <article class="research-detail-card reveal">
-        <div class="research-card-heading">
-          <div class="card-icon" aria-hidden="true">🛡️</div>
+      <!-- Secure Biometrics -->
+      <article class="card research-card reveal">
+
+        <div class="research-card-header">
+          <div class="card-icon">🛡️</div>
           <h2>Secure Biometrics</h2>
         </div>
-        <p>Biometric systems increasingly require strong privacy guarantees.</p>
-        <p>My work investigates secure biometric verification using homomorphic encryption, secure computation, and privacy-preserving identity management frameworks.</p>
+
+        <p>
+          Biometric systems increasingly require strong privacy guarantees.
+        </p>
+
+        <p>
+          My work investigates secure biometric verification using
+          homomorphic encryption, secure computation, and privacy-preserving identity management frameworks.
+        </p>
+
         <h3>Applications</h3>
+
         <ul>
           <li>Face recognition</li>
+          <li>Fingerprint and iris authentication</li>
           <li>Cross-border identity verification</li>
           <li>Privacy-preserving authentication</li>
           <li>European digital identity systems</li>
           <li>Data-space architectures</li>
         </ul>
+
       </article>
 
-      <article class="research-detail-card reveal">
-        <div class="research-card-heading">
-          <div class="card-icon" aria-hidden="true">🤝</div>
+      <!-- Secure Multi-Party Computation -->
+      <article class="card research-card reveal">
+
+        <div class="research-card-header">
+          <div class="card-icon">🤝</div>
           <h2>Secure Multi-Party Computation</h2>
         </div>
-        <p>Secure Multi-Party Computation allows multiple entities to jointly compute over their data without revealing private inputs.</p>
-        <p>My research combines MPC with homomorphic encryption, threshold cryptography, and distributed key-management mechanisms to build practical systems with no single point of trust.</p>
+
+        <p>
+          Secure Multi-Party Computation allows multiple entities to
+          jointly compute over their data without revealing private inputs.
+        </p>
+
+        <p>
+          My research combines MPC with homomorphic encryption, threshold
+          cryptography, and distributed key-management mechanisms to build
+          practical systems with no single point of trust.
+        </p>
+
         <h3>Current Interests</h3>
+
         <ul>
           <li>Threshold and distributed homomorphic encryption</li>
           <li>Multi-key homomorphic encryption</li>
@@ -164,16 +224,29 @@ and applied cryptographic systems.
           <li>Hybrid FHE, MPC, and secret-sharing protocols</li>
           <li>Post-quantum secure multi-party protocols</li>
         </ul>
+
       </article>
 
-      <article class="research-detail-card reveal">
-        <div class="research-card-heading">
-          <div class="card-icon" aria-hidden="true">🔍</div>
+      <!-- Cryptanalysis -->
+      <article class="card research-card reveal">
+
+        <div class="research-card-header">
+          <div class="card-icon">🔍</div>
           <h2>Cryptanalysis</h2>
         </div>
-        <p>Understanding security requires understanding how systems fail.</p>
-        <p>My research investigates practical and theoretical attacks against cryptographic constructions, with particular attention to their assumptions, parameters, and implementation choices.</p>
+
+        <p>
+          Understanding security requires understanding how systems fail.
+        </p>
+
+        <p>
+          My research investigates practical and theoretical attacks
+          against cryptographic constructions, with particular attention
+          to their assumptions, parameters, and implementation choices.
+        </p>
+
         <h3>Research Topics</h3>
+
         <ul>
           <li>Algebraic cryptanalysis of multivariate cryptosystems</li>
           <li>Structural attacks on post-quantum constructions</li>
@@ -184,6 +257,7 @@ and applied cryptographic systems.
           <li>Implementation-level vulnerabilities</li>
           <li>Failure modes in cryptographic protocols</li>
         </ul>
+
       </article>
 
     </div>
